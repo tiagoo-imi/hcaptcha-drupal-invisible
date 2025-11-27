@@ -1,0 +1,39 @@
+{
+  "name": "tiagoo-imi/hcaptcha-invisible",
+  "description": "hCaptcha integration for Drupal with Invisible mode and button attach support.",
+  "type": "drupal-module",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://github.com/tiagoo-imi/hcaptcha-drupal-invisible",
+  "authors": [
+    {
+      "name": "Original Drupal Contributors",
+      "homepage": "https://www.drupal.org/project/hcaptcha"
+    },
+    {
+      "name": "Tiago Alves",
+      "email": "tiago.oliveira@intuitionmachines.com",
+      "role": "Maintainer of Invisible Fork"
+    }
+  ],
+  "require": {
+    "php": ">=8.1"
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-main": "1.x-dev"
+    },
+    "installer-name": "hcaptcha"
+  },
+  "support": {
+    "issues": "https://github.com/tiagoo-imi/hcaptcha-drupal-invisible/issues",
+    "source": "https://github.com/tiagoo-imi/hcaptcha-drupal-invisible"
+  },
+  "keywords": [
+    "drupal",
+    "hcaptcha",
+    "captcha",
+    "invisible",
+    "security",
+    "antibot"
+  ]
+}
