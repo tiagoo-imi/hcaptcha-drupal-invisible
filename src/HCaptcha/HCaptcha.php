@@ -126,12 +126,23 @@ class HCaptcha
     return $error_codes;
   }
 
-  public function getAttributesString() {
-    $attributes = array_filter($this->attributes);
-    foreach ($attributes as $attribute => &$data) {
-      $data = implode(' ', (array) $data);
-      $data = $attribute . '="' . htmlspecialchars($data, ENT_QUOTES, 'UTF-8') . '"';
+ public function getAttributesString() {
+  $attributes = $this->attributes;
+
+  if (!empty($attributes['data-size']) && $attributes['data-size'] === 'invisible') {
+    if (!isset($attributes['data-callback']) || $attributes['data-callback'] === '') {
+      $attributes['data-callback'] = 'hcaptchaInvisibleOnSubmit';
     }
-    return $attributes ? ' ' . implode(' ', $attributes) : '';
   }
+  $attributes = array_filter($attributes, static function ($value) {
+    return $value !== null && $value !== '';
+  });
+
+  foreach ($attributes as $attribute => &$data) {
+    $data = implode(' ', (array) $data);
+    $data = $attribute . '="' . htmlspecialchars($data, ENT_QUOTES, 'UTF-8') . '"';
+  }
+
+  return $attributes ? ' ' . implode(' ', $attributes) : '';
+}
 }

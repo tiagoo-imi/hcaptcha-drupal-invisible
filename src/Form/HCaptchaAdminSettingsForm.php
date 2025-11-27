@@ -86,6 +86,7 @@ class HCaptchaAdminSettingsForm extends ConfigFormBase {
       '#options' => [
         '' => $this->t('Normal (default)'),
         'compact' => $this->t('Compact'),
+        'invisible' => $this->t('Invisible'),
       ],
       '#title' => $this->t('Size'),
       '#type' => 'select',
